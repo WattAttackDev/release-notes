@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Что изменилось в WattAttack после 20 ноября: с 21 ноября по 8 декабря.">
+<meta name="theme-color" content="#0A1630">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>WattAttack: что нового</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Russo+One&display=swap">
+<style>
+/* Layout: wattattack.com look (single dark theme, site tokens --wa-site-*): sticky site bar, hero, pill nav, highlight cards, eyebrow+title sections with diamond lists */
+:root {
+  --bg: #0A1630;          /* --wa-site-bg */
+  --bg-deep: #081228;     /* --wa-site-bg-deep */
+  --raised: #0D1D3D;      /* --wa-site-bg-raised */
+  --card: #11244A;        /* --wa-site-bg-card */
+  --strong: #16305C;      /* --wa-site-bg-strong */
+  --text: #F2F5FA;        /* --wa-site-text */
+  --text-2: #E0E8EF;      /* --wa-site-text-secondary */
+  --muted: #CAD6E2;       /* --wa-site-text-muted */
+  --quiet: #97A1B2;       /* --wa-site-text-quiet */
+  --link: #8DC0F2;        /* --wa-site-link */
+  --blue: #7BC1FE;        /* --wa-color-secondary-light */
+  --red: #CF1A1A;         /* button red, --wa-color-primary-ramp-4 */
+  --red-hover: #A31C14;
+  --success: #8FDCC2;
+  --warning: #F2B84B;
+  --outline: rgba(255,255,255,.4);
+  --hairline: rgba(255,255,255,.08);
+  --divider: rgba(255,255,255,.1);
+  --fill-hover: rgba(255,255,255,.12);
+  --f-display: "Russo One", "Onest", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, sans-serif;
+  --r-card: 16px;
+  --r-control: 8px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* Site bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: rgba(10,22,48,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hairline); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.logo { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--text); text-decoration: none; letter-spacing: -.3px; }
+.logo span { color: var(--blue); }
+.bar .actions { display: flex; gap: 10px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 800 15px/1 var(--f-body); letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 7px; padding: 13px 22px; white-space: nowrap; transition: background .15s, border-color .15s; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: var(--red-hover); }
+.btn-line { color: var(--text); border: 2px solid var(--text); padding: 11px 20px; }
+.btn-line:hover { background: var(--fill-hover); }
+.btn:focus-visible, .pills a:focus-visible, .copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background:
+  radial-gradient(60% 80% at 85% 10%, rgba(74,141,199,.35), transparent 70%),
+  radial-gradient(50% 70% at 0% 100%, rgba(207,26,26,.16), transparent 70%),
+  linear-gradient(180deg, var(--bg-deep), var(--bg)); }
+.hero .wrap { padding-block: 64px 56px; display: grid; gap: 22px; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font: 700 15px var(--f-body); letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+.kicker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(207,26,26,.3); }
+.hero h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(36px, 6.4vw, 64px); line-height: 1.08; letter-spacing: -.5px; margin: 0; max-width: 16ch; text-wrap: balance; }
+.hero h1 span { color: var(--blue); }
+.hero .lead { margin: 0; max-width: 60ch; font-size: 19px; color: var(--text-2); }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.platforms { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-top: 18px; border-top: 1px solid var(--divider); font: 800 14px var(--f-body); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-2); }
+.platforms .sep { width: 1px; height: 18px; background: var(--divider); }
+.platforms .acc { color: var(--blue); }
+.stats { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.stats li { background: rgba(17,36,74,.7); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 14px 20px; display: grid; min-width: 130px; }
+.stats b { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stats span { font: 700 12px var(--f-body); letter-spacing: 1.2px; text-transform: uppercase; color: var(--quiet); }
+
+/* Pills nav */
+.pills { background: var(--bg); border-bottom: 1px solid var(--hairline); }
+.pills .wrap { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 16px; }
+.pills a { flex: none; font: 700 15px var(--f-body); color: var(--text); text-decoration: none; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--outline); white-space: nowrap; }
+.pills a:hover { background: var(--fill-hover); }
+.pills a.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+main .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; padding-block: 56px 80px; }
+
+.eyebrow { margin: 0; font: 800 16px var(--f-body); letter-spacing: 1.4px; text-transform: uppercase; color: var(--link); }
+.title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -.3px; text-wrap: balance; }
+
+/* Highlights */
+.hl-head { display: grid; gap: 10px; margin-bottom: 26px; }
+.hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hl article { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 24px; display: grid; gap: 10px; align-content: start; }
+.hl .tag { justify-self: start; font: 700 12px var(--f-body); letter-spacing: 1.2px; text-transform: uppercase; color: var(--link); background: rgba(141,192,242,.16); padding: 5px 10px; border-radius: 999px; }
+.hl .tag.new { color: #FFB3B6; background: rgba(220,47,57,.2); }
+.hl h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.2; text-wrap: balance; }
+.hl p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* Sections */
+.sec { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px 48px; scroll-margin-top: 90px; }
+.sec header { display: grid; gap: 10px; align-content: start; position: sticky; top: 96px; }
+.sec .count { font: 600 15px var(--f-body); color: var(--quiet); }
+.copy { justify-self: start; margin-top: 4px; font: 700 13px var(--f-body); letter-spacing: 1px; text-transform: uppercase; color: var(--text); background: transparent; border: 1px solid var(--outline); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.copy:hover { background: var(--fill-hover); }
+.panel { background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 28px 30px; min-width: 0; }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.sec li { position: relative; padding-left: 24px; color: var(--text-2); font-size: 17px; }
+.sec li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; background: var(--blue); transform: rotate(45deg); }
+.sec li b { color: var(--text); font-weight: 700; }
+.sec li.n > b:first-child::after, .nb { content: "новое"; display: inline-block; margin-left: 8px; vertical-align: 2px; font: 700 11px/1 var(--f-body); letter-spacing: 1px; text-transform: uppercase; color: #FFB3B6; background: rgba(220,47,57,.22); padding: 4px 8px; border-radius: 999px; }
+.sec li.w > b:first-child::after { content: "в работе"; display: inline-block; margin-left: 8px; vertical-align: 2px; font: 700 11px/1 var(--f-body); letter-spacing: 1px; text-transform: uppercase; color: #FBD78C; background: rgba(242,184,75,.2); padding: 4px 8px; border-radius: 999px; }
+.hero .fresh { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+.hero .fresh .nb { margin: 0 6px 0 0; }
+.sec li ul { margin-top: 10px; gap: 6px; }
+.sec li ul li { font-size: 16px; color: var(--muted); padding-left: 20px; }
+.sec li ul li::before { width: 6px; height: 6px; background: transparent; border: 1.5px solid var(--blue); }
+.plat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.plat > div { background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 24px 26px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.plat .sub { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; color: var(--text); }
+.plat li { font-size: 16px; }
+
+/* Bottom CTA */
+.end { background: linear-gradient(120deg, var(--strong), var(--card)); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 36px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; }
+.end p { margin: 8px 0 0; color: var(--muted); max-width: 56ch; }
+.end .btn { white-space: normal; text-align: center; }
+
+footer { border-top: 1px solid var(--divider); background: var(--bg-deep); }
+footer .wrap { padding-block: 28px 40px; color: var(--quiet); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font: 600 14px var(--f-body); z-index: 30; }
+
+@media (max-width: 900px) {
+  .hl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sec header { position: static; }
+}
+@media (max-width: 600px) {
+  .hl, .plat { grid-template-columns: minmax(0, 1fr); }
+  .bar .btn-line { display: none; }
+  .bar .btn { padding: 11px 14px; font-size: 13px; }
+  .logo { font-size: 24px; }
+  .pills a { font-size: 14px; padding: 7px 13px; }
+  .panel, .plat > div { padding: 22px 20px; }
+  .hero .wrap { padding-block: 44px 40px; }
+  .hero .lead { font-size: 17px; }
+  .end { padding: 26px 22px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="https://wattattack.com/">Watt<span>Attack</span></a>
+    <div class="actions">
+      <a class="btn btn-line" href="https://wattattack.com/">На сайт</a>
+      <a class="btn btn-red" href="https://wattattack.com/">Попробовать</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">Обновление · 21 ноября — 8 декабря 2026</span>
+    <h1>Что <span>нового</span> в WattAttack</h1>
+    <p class="lead">Почти три недели работы после 20 ноября: большая Москва от Кремля до Крылатского с настоящим рельефом центра, гонка на выбывание, личный пейсер, драфт по данным исследований и тень прямо на дороге, английский язык, заезд, который переживает обрыв связи, и много исправлений по вашим отзывам.</p>
+    <p class="fresh"><span class="nb">новое</span>— добавлено после 30 ноября · <span class="nb" style="color:#FBD78C;background:rgba(242,184,75,.2)">в работе</span>— скоро</p>
+    <ul class="stats">
+      <li><b>110</b><span>изменений</span></li>
+      <li><b>12</b><span>новых маршрутов</span></li>
+      <li><b>110 км</b><span>самый длинный</span></li>
+    </ul>
+    <div class="platforms">
+      <span>Windows</span><span>macOS</span><span>iOS</span><span>Android</span><span>Apple TV</span><span class="sep" aria-hidden="true"></span><span class="acc">Bluetooth · ANT+</span>
+    </div>
+  </div>
+</section>
+
+<nav class="pills" aria-label="Разделы">
+  <div class="wrap">
+    <a href="#main" class="on">Главное</a>
+    <a href="#moscow">Москва</a>
+    <a href="#races">Гонки</a>
+    <a href="#draft">Драфт</a>
+    <a href="#pacer">Пейсер</a>
+    <a href="#workouts">Тренировки</a>
+    <a href="#hud">Экран</a>
+    <a href="#spectator">Зритель</a>
+    <a href="#net">Связь</a>
+    <a href="#view">Камера</a>
+    <a href="#kit">Гардероб</a>
+    <a href="#trainers">Станки</a>
+    <a href="#platforms">Платформы</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <section id="main" style="scroll-margin-top:90px">
+      <div class="hl-head">
+        <p class="eyebrow">Коротко о главном</p>
+        <h2 class="title">Двенадцать поводов обновиться</h2>
+      </div>
+      <div class="hl">
+        <article><span class="tag new">Новая карта</span><h3>Большая Москва</h3><p>Кремль, бульвары, набережные и дорога до самого Крылатского на одной карте.</p></article>
+        <article><span class="tag new">12 маршрутов</span><h3>От 4 до 110 км</h3><p>Малый круг Крылатского, прогулка по бульварам или Мегакруг на целый день.</p></article>
+        <article><span class="tag new">Новый формат</span><h3>Гонка на выбывание</h3><p>Разминка, колокол, отсев последнего. Побеждает тот, кто остался один.</p></article>
+        <article><span class="tag new">Новое</span><h3>Личный пейсер</h3><p>Едет рядом в вашем темпе, ждёт отставшего и виден только вам.</p></article>
+        <article><span class="tag">Физика</span><h3>Драфт как в жизни</h3><p>Сильнее тень на колесе и в пачке, полная тень до 3 м, обгон с разгона.</p></article>
+        <article><span class="tag">Картинка</span><h3>Группа не сливается</h3><p>Гонщики расступаются в плотной пачке и не едут друг сквозь друга.</p></article>
+        <article><span class="tag">Тренировки</span><h3>Рельеф без ERG</h3><p>Включите уклон трассы на свободных шагах или когда ERG выключен.</p></article>
+        <article><span class="tag">Профиль</span><h3>Свои зоны пульса</h3><p>Настройте границы в профиле. Цифры пульса окрашены цветом зоны.</p></article>
+        <article><span class="tag new">Новое</span><h3>Тень на дороге</h3><p>Кнопка «Тень» показывает пятно драфта на асфальте и подсказывает, в какую полосу встать.</p></article>
+        <article><span class="tag new">Новое</span><h3>English</h3><p>Игра на английском языке. Язык переключается на экране входа и в настройках.</p></article>
+        <article><span class="tag">Связь</span><h3>Заезд не обрывается</h3><p>Потеряли связь — игра переподключается сама, а если сервер закрылся, вы доезжаете заезд без него.</p></article>
+        <article><span class="tag">Станки</span><h3>Ровное сопротивление</h3><p>Передачи как у настоящей кассеты, уклон GPX без скачков, мягкие спуски.</p></article>
+      </div>
+    </section>
+
+    <section class="sec" id="moscow">
+      <header><p class="eyebrow">Новая карта</p><h2 class="title">Москва: от Кремля до Крылатского</h2><span class="count">23 изменения</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>Садовое кольцо выросло в «Москву».</b> От кольца через Баррикадную и проспект Маршала Жукова по Живописному мосту теперь можно доехать до Крылатского, не выходя из заезда.</li>
+        <li><b>Семь новых маршрутов:</b><ul><li>«Крылатское — малый круг», 4,2 км;</li><li>«Крылатское — вокруг», 7,3 км;</li><li>«Крылатское — по паркам», около 12 км;</li><li>«Крылатское — большой круг», 13,6 км: настоящее кольцо;</li><li>«Садовое — Крылатское», 28,8 км;</li><li>«Москва», 59,4 км: туда, большой круг и обратно;</li><li>Мегакруг «Москва», около 110 км.</li></ul></li>
+        <li><b>Улицы внутри Садового:</b> 54 км дорог. Четыре маршрута — «Арбат и Пречистенка», «Бульварное кольцо», «Набережные» и «Большой круг» — и мегамаршрут на 68 км без повторов.</li>
+        <li><b>Настоящий рельеф Крылатского.</b> Высоты кольца взяты из реальных записей заездов. Малый круг начинается подъёмом около 13 %.</li>
+        <li><b>Кремль, Храм Христа Спасителя, ГЭС-2 с Домом на набережной, «Красный Октябрь» с памятником Петру и Библиотека имени Ленина</b> — узнаваемые модели на своих местах.</li>
+        <li><b>Центр города:</b> собор Василия Блаженного, ГУМ, Исторический музей, Большой театр, Манеж, Дом Пашкова, высотка на Котельнической и другие здания.</li>
+        <li><b>17 ориентиров по дороге:</b> храмы, высотки, вход в зоопарк. В Крылатском — велотрек, Ледовый дворец и Живописный мост с шумозащитными экранами.</li>
+        <li><b>Жилые дома</b> — семь узнаваемых типов, от пятиэтажек и «сталинок» до панельных башен и монолитов, с балконами у трассы.</li>
+        <li><b>Город живёт.</b> Трамваи, фирменный автобус WattAttack, машины и грузовики едут рядом, но не мешают гонщикам. Вдоль трассы стоят болельщики.</li>
+        <li><b>Природа вдоль новых маршрутов:</b> трава, цветы, рощи, уличные деревья. В Чистых и Патриарших прудах появилась вода.</li>
+        <li><b>Плашка места.</b> На экране заезда видно, по какой улице вы едете, и станции метро Садового кольца.</li>
+        <li><b>Свои стартовые решётки и арки</b> у маршрутов внутри кольца: каждый стартует на своей улице.</li>
+        <li><b>Правильный трек в FIT.</b> Координаты заезда по «Москве» ложатся на настоящую карту города.</li>
+        <li><b>Миникарта</b> охватывает всю новую карту.</li>
+        <li class="n"><b>Настоящий рельеф центра.</b> Земля внутри Садового кольца поднимается и опускается от 37 до 72 м над рекой, улицы и дома стоят по склонам, а не на ровной плите.</li>
+        <li class="n"><b>Набережные под мостами.</b> Маршрут «Набережные» проходит под Большим Каменным, Большим Москворецким и Устьинским мостами: у мостов опоры, лестницы, мощёные откосы и подсветка.</li>
+        <li class="n"><b>Окна отражают небо.</b> Стёкла в домах отражают небо и город и блестят на солнце, у каждого окна свой отблеск. На фасадах — фактура стен и следы времени.</li>
+        <li class="n"><b>Новые здания:</b> гостиница «Москва», ещё 11 узнаваемых домов на своих местах, развязка на проспекте Маршала Жукова над трассой, стройки с башенными кранами.</li>
+        <li class="n"><b>Жилые дома с рельефом этажей:</b> 8 новых типов вместо плоских коробок вдоль дороги в Крылатское и внутри Садового кольца.</li>
+        <li class="n"><b>Как на настоящей улице:</b> стрелки на полосах, дорожные знаки, светофоры, деревья на горизонте.</li>
+        <li class="n"><b>Гонщик не едет по разметке.</b> Линии разметки отодвинуты от линии движения.</li>
+        <li class="n"><b>На старте видна только арка своего маршрута,</b> чужие арки той же карты не мешают.</li>
+        <li class="n"><b>Сотни мелких правок:</b> Кремлёвская стена стоит на земле, набережные, высотка на Котельнической, крыши и балконы, указатели у тоннелей, вход в зоопарк, съезды с моста без бордюров на асфальте.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="races">
+      <header><p class="eyebrow">Заезды</p><h2 class="title">Гонки и мероприятия</h2><span class="count">8 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>Новый формат: гонка на выбывание.</b> После разминки на отсечных кругах выбывает последний. Побеждает тот, кто остался один.<ul><li>разминка — 4 круга общим темпом 30 км/ч с плавным разгоном;</li><li>на экране видны круг и сколько осталось до отсева;</li><li>на отсечном круге звучит колокол;</li><li>выбывший сразу видит итоги и может ехать дальше.</li></ul></li>
+        <li><b>Гонщики не едут друг сквозь друга.</b> В плотной группе они расступаются и слегка теснят соседей. На скорость это не влияет.</li>
+        <li><b>Выбранная тренировка остаётся с вами</b> при входе в мероприятие, у которого нет своей тренировки. Раньше её приходилось выбирать заново.</li>
+        <li><b>Профиль гонки стоит на месте.</b> Плашка драфта и «Далее» появляются под ним и больше его не сдвигают.</li>
+        <li><b>Мероприятие с групповой рамой.</b> Если в гараже у вас ТТ, посадка соответствует выданной раме.</li>
+        <li class="n"><b>Список гонщиков без миникарты длиннее.</b> Если миникарта скрыта, в списке помещается больше строк, а прокрутка держится относительно вас.</li>
+        <li class="n"><b>Круги на велотреке не теряются.</b> После смены полосы гонщик возвращается на свой маршрут, и круги считаются дальше. Раньше заезд мог перейти в свободную езду, а счёт кругов пропадал.</li>
+        <li class="w"><b>Гонка «Догонялки».</b> У каждого свой старт: сначала стартуют слабые, потом сильные, время гонки общее, места — по линии финиша. Ждёт доработки на сервере.</li>
+        <li class="w"><b>Командная разделка.</b> Команды стартуют раздельно, драфт работает внутри команды, время команды — по N-му гонщику. Ждёт доработки на сервере.</li>
+        <li class="n"><b>Пачка расступается плавно,</b> в том числе на медленных подъёмах. На GPX-трассах полосы считаются по ширине дороги, гонщики не выезжают за край.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="draft">
+      <header><p class="eyebrow">Физика</p><h2 class="title">Драфт и инерция</h2><span class="count">12 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>Тень как в жизни.</b> Сила драфта взята из аэродинамического исследования: на колесе сопротивление воздуха меньше примерно на 38 %, третьему — на 50 %, в глубине пачки — до 56 %.</li>
+        <li><b>Полная тень на расстоянии от 2 до 3 м.</b> Сидеть вплотную больше не нужно: тень слабеет только дальше трёх метров.</li>
+        <li><b>Обгон зависит от скорости.</b> Чтобы выйти вперёд, нужно без тени быть быстрее ведущего на 3 % его скорости. В гору сильный уезжает легче.</li>
+        <li><b>Обгон с разгона.</b> Подъехали быстрее ведущего на 2 км/ч и больше — проскакиваете вперёд.</li>
+        <li><b>Мягкий «бампер».</b> Держит на колесе, а вышедшего вперёд возвращает плавно. Рядом, вне тени, не держит.</li>
+        <li><b>Ведущему легче на 3 %,</b> когда за ним едут на колесе.</li>
+        <li><b>Боты честнее.</b> В свободной езде обгоняют, только если быстрее группы на 9 %, иначе садятся на колесо.</li>
+        <li><b>Инерция меньше.</b> Скорость быстрее откликается на ваши ватты и на начало подъёма. Группа при этом сама себя не разгоняет.</li>
+        <li class="n"><b>Тень на дороге.</b> Кнопка «Тень» в панели ≡ показывает на асфальте пятно, где драфт сильнее, и стрелку к лучшей полосе. На ТТ-раме или в заезде без драфта кнопка серая и объясняет почему.</li>
+        <li class="n"><b>«Бампер» без рывков.</b> Вас держит на колесе и возвращает назад плавно, без толчков.</li>
+        <li class="n"><b>Шкала «Драфт» точнее.</b> Тень и экономия считаются так же, как на сервере, а лишние ватты, потраченные впустую, видны на шкале.</li>
+        <li class="n"><b>Тень цепочки слабеет с расстоянием:</b> отстали от группы — бонус пачки уменьшается постепенно.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="pacer">
+      <header><p class="eyebrow">Новое</p><h2 class="title">Личный пейсер</h2><span class="count">6 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>Свой пейсер в обычном заезде.</b> Едет рядом с заданной мощностью в Вт/кг. Видите его только вы.</li>
+        <li><b>Карточка «Пейсер» слева на экране.</b> Открывается клавишей P или кнопкой «Пейсер» в панели ≡, на Apple TV — пультом.</li>
+        <li><b>Ждёт отставшего.</b> Если вы отстали больше заданного расстояния, пейсер сбавит скорость, а потом вернётся в свой темп.</li>
+        <li><b>Драфт за пейсером</b> можно включить или выключить.</li>
+        <li><b>Мужчина или женщина</b> — на ваш выбор. Форма — как у вас.</li>
+        <li><b>Плавный старт.</b> Пейсер появляется рядом, догоняет вашу скорость и переходит на заданную мощность. После разворота снова оказывается рядом.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="workouts">
+      <header><p class="eyebrow">Тренировки</p><h2 class="title">Тренировки и ERG</h2><span class="count">12 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>«Симуляция рельефа» без ERG.</b> Если ERG выключен или идёт шаг «Свободно», можно включить уклон трассы вместо постоянного сопротивления. Передачи работают как в свободном заезде.</li>
+        <li><b>Кнопка «следующий интервал»</b> в шаге с повторами пропускает одну секцию — работу или отдых, а не весь блок.</li>
+        <li><b>Целевой каденс виден заранее:</b> в плашке «Далее», на странице тренировки под графиком и в конструкторе.</li>
+        <li><b>Каденс в конструкторе</b> задаётся до 250 об/мин, нижней границы 40 больше нет.</li>
+        <li><b>«Завершить и выйти» в итогах тренировки.</b> Выход с карты прямо из итогов: FIT-файл не разрастается лишними минутами.</li>
+        <li><b>Окно «Тренировка прервалась»</b> показывает каждую тренировку с датой, временем и километрами. Удалять можно по одной, «Удалить все» переспрашивает.</li>
+        <li><b>«Отправлено» — только когда правда отправлено.</b> Если файл не принят, тренировка остаётся на устройстве.</li>
+        <li><b>На шаге «Свободно»</b> переключатель ERG неактивен: видно, что ERG здесь не работает.</li>
+        <li class="n"><b>Каденс вне цели — цветом.</b> Ниже цели цифра красная, выше — синяя. Всплывающих подсказок больше нет.</li>
+        <li class="n"><b>Целевой каденс в списке интервалов,</b> а у текущего шага видна его полная длительность.</li>
+        <li class="n"><b>Призрак сегмента</b> не появляется, пока загружена тренировка.</li>
+        <li class="n"><b>Групповая тренировка в мероприятии.</b> Когда вас выравнивают по лидеру, ERG и круг в FIT переключаются на нужный шаг.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="hud">
+      <header><p class="eyebrow">Интерфейс</p><h2 class="title">Экран заезда и профиль</h2><span class="count">6 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>Свои зоны пульса.</b> Границы зон 1–4 редактируются в профиле, в разделе «Зоны и рекорды».</li>
+        <li><b>Цифры пульса цветом зоны</b> на экране заезда. Цвета одинаковые на графике и в таблице.</li>
+        <li><b>Нижняя строка не прыгает:</b> размер цифр постоянный, у каждого показателя своё место.</li>
+        <li class="n"><b>Английский язык.</b> Весь интерфейс переведён. Русский или английский выбирается на экране входа и в настройках.</li>
+        <li class="n"><b>Профиль сохраняется после теста FTP.</b> Ошибка «Профиль не сохранён: birthDate must match» больше не мешает сохранить FTP, вес и пол.</li>
+        <li class="n"><b>Достижения на планшете</b> листаются пальцем без прыжков назад.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="spectator">
+      <header><p class="eyebrow">Трансляции</p><h2 class="title">Зрительский режим</h2><span class="count">7 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>Надёжный вход.</b> Просмотр больше не зависает на «Сервер долго не открывает просмотр», когда со связью всё хорошо. Подсказка больше не винит VPN.</li>
+        <li><b>Мероприятие по GPX.</b> У зрителя есть карта трассы и профиль гонки.</li>
+        <li><b>Мир вокруг гонщика.</b> Камера за гонщиком больше не уезжает туда, где ничего не прорисовано, — и на GPX, и на обычных картах: трава, цветы и деревья следуют за ним.</li>
+        <li><b>Время в верхней карточке</b> не меняет размер, когда гонка идёт дольше часа.</li>
+        <li class="n"><b>Можно прийти посмотреть позже.</b> Зритель входит в идущую гонку, пока открыт поздний вход. Старое красное окно выбора мероприятия больше не появляется.</li>
+        <li class="n"><b>Зритель не считается участником.</b> Кнопка «Смотреть» больше не записывает вас в гонку.</li>
+        <li class="n"><b>Тень у зрителя.</b> Своя кнопка «Тень» показывает драфт гонщика, за которым вы следите.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="trainers">
+      <header><p class="eyebrow">Bluetooth · ANT+</p><h2 class="title">Станки, датчики и передачи</h2><span class="count">12 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li><b>Виртуальные передачи как настоящая кассета.</b> 24 передачи с мелким шагом, как кассета 11–34 с промежуточными ступенями.</li>
+        <li><b>Сопротивление больше не «пилит».</b> На виртуальной передаче нагрузка не меняется с каждым оборотом педалей, а переключение срабатывает сразу.</li>
+        <li><b>Передача чувствуется и на медленном маховике:</b> не меньше 0,4 % уклона на каждую.</li>
+        <li><b>Быстрее отклик ThinkRider.</b> При переключении станок сразу выходит на новую нагрузку.</li>
+        <li><b>Ровный уклон на GPX.</b> Станок и число «Уклон» получают средний уклон профиля на 50 м до и после вас: без постоянных скачков по 0,2 %.</li>
+        <li><b>Спуски мягче.</b> Станку передаётся половина уклона на спуске, есть во что крутить. Скорость считается по настоящему уклону.</li>
+        <li><b>Датчик скорости можно выбрать прямо в заезде.</b> На экране «Устройства» появился переключатель «Датчик скорости» / «Измеритель мощности».</li>
+        <li><b>Сила сигнала без ложных тревог.</b> Если датчик не сообщает уровень, «−127 дБм» и совет «поставьте ближе» не показываются.</li>
+        <li><b>Windows:</b> у подключённого датчика больше нет устаревшего значения сигнала, оставшегося от поиска.</li>
+        <li><b>Велотренажёры XQ:</b> мощность больше не завышена до 2000 Вт на лёгком усилии.</li>
+        <li class="n"><b>Уклон без задержек сети.</b> Станок получает уклон по вашему пути на экране, а не с сервера: сопротивление меняется точно там, где начинается подъём.</li>
+        <li class="n"><b>Переключатели GEOID Key (VE200, VE300).</b> Верхняя и нижняя кнопки переключают передачи, кнопки меню работают как Enter, «Назад» и Tab. В управлении появилась вкладка «Переключатели».</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="net">
+      <header><p class="eyebrow">Надёжность</p><h2 class="title">Связь и сохранение заезда</h2><span class="count">5 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li class="n"><b>Заезд переживает обрыв связи.</b> Если связь пропала в одну сторону, игра сама переподключается. Если сервер закрылся, вы доезжаете заезд без него, а в следующем заезде видите всех гонщиков.</li>
+        <li class="n"><b>«Завершить заезд?»</b> Перед выходом с карты игра переспрашивает, чтобы заезд не закрылся случайным нажатием.</li>
+        <li class="n"><b>«Сохранить?» после любого заезда,</b> даже короткого. «Не сохранять» срабатывает только со второго нажатия.</li>
+        <li class="n"><b>Без лишних «незагруженных тренировок».</b> Заезд, который так и не начался, больше не всплывает после сохранённого.</li>
+        <li class="n"><b>Новая версия игры на старом сервере</b> больше не выкидывает со старта на «Москве».</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="view">
+      <header><p class="eyebrow">Картинка</p><h2 class="title">Камера и плавность</h2><span class="count">6 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li class="n"><b>Вид от первого лица</b> снова наклоняется вместе с гонщиком в поворотах. В виде «с рулём» в нижнем хвате шлем больше не закрывает обзор.</li>
+        <li class="n"><b>Камера не дёргается</b> при неровной частоте кадров: и ваш гонщик, и те, кто едет сзади, движутся плавно.</li>
+        <li class="n"><b>Ваши ноги крутятся в такт вашему каденсу,</b> даже когда связь с сервером пропала.</li>
+        <li class="n"><b>Стоя на подъёме</b> гонщик наклонён по дороге.</li>
+        <li class="n"><b>Меньше подтормаживаний на «Москве»:</b> во время подгрузки улиц игра почти перестала замирать.</li>
+        <li class="n"><b>Линия края Садового кольца</b> не прерывается на изгибах дороги.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="kit">
+      <header><p class="eyebrow">Гараж</p><h2 class="title">Гардероб и велосипеды</h2><span class="count">4 изменения</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="panel"><ul>
+        <li class="n"><b>Три новые формы:</b> Thinkrider Golden Dragon, Challenge 777 и BVB — джерси и комбинезоны.</li>
+        <li class="n"><b>Форма LvlUp:</b> большой логотип клуба на спине джерси и на бедре.</li>
+        <li class="n"><b>Рама перекрашивается целиком,</b> вместе с вилкой. Новые колёса Elitewheels Helix 68 с цветом обода на выбор.</li>
+        <li class="n"><b>Посадка — по надетой раме.</b> На шоссейном велосипеде больше не бывает ТТ-посадки, драфт тоже считается по раме.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec" id="platforms">
+      <header><p class="eyebrow">Устройства</p><h2 class="title">Платформы</h2><span class="count">9 изменений</span><button class="copy" type="button">Скопировать</button></header>
+      <div class="plat">
+        <div>
+          <p class="sub">Windows</p>
+          <ul>
+            <li><b>Удаление игры.</b> Двойной щелчок по Uninstall.exe в папке игры запускает удаление, а не обновление.</li>
+            <li class="n"><b>Меньше памяти на «Москве»:</b> около 40 МБ экономии, как уже на Mac, iOS и Android.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="sub">Mac</p>
+          <ul>
+            <li><b>Без чёрного экрана</b> при выходе и после «Обновить → Перезапустить»: зависшее закрытие завершается само.</li>
+            <li><b>Игровой режим macOS</b> для WattAttack больше не включается: он мешал игре закрыться.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="sub">Android</p>
+          <ul>
+            <li><b>Кнопки громкости.</b> Игра меняет громкость сама и показывает свою плашку. На части планшетов системная панель приводила к закрытию игры.</li>
+            <li class="n"><b>Без чёрных текстур.</b> Дома и деревья старых карт, которые на части устройств были чёрными, теперь видны.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="sub">iPhone, iPad и Apple TV</p>
+          <ul>
+            <li><b>Большая карта — меньше памяти.</b> Улицы внутри Садового кольца подгружаются частями, по мере приближения.</li>
+            <li><b>Apple TV:</b> карточка личного пейсера управляется пультом.</li>
+            <li class="n"><b>Apple TV после сна.</b> Если приставка уснула посреди тренировки, заезд возвращается в сеть, а не остаётся офлайн до конца.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="end">
+      <div>
+        <h2 class="title">Обновитесь и поехали</h2>
+        <p>Если вы заметили ошибку или у вас есть идея, пишите в поддержку. Многое в этом обновлении сделано по вашим отзывам.</p>
+      </div>
+      <a class="btn btn-red" href="https://wattattack.com/">Попробовать бесплатно</a>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© WattAttack, 2026</span>
+    <a href="https://wattattack.com/">wattattack.com</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var toast = document.getElementById('toast');
+  var timer;
+  function show(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.hidden = true; }, 1800);
+  }
+  // Plain text of a section: heading, then one "- " line per item (nested items indented)
+  function sectionText(sec) {
+    var out = [sec.querySelector('h2').textContent];
+    function walk(ul, depth) {
+      Array.prototype.forEach.call(ul.children, function (li) {
+        var own = '';
+        li.childNodes.forEach(function (n) { if (n.nodeName !== 'UL') own += n.textContent; });
+        out.push(new Array(depth + 1).join('  ') + '- ' + own.replace(/\s+/g, ' ').trim());
+        var sub = li.querySelector(':scope > ul');
+        if (sub) walk(sub, depth + 1);
+      });
+    }
+    var plat = sec.querySelector('.plat');
+    if (plat) {
+      Array.prototype.forEach.call(plat.children, function (col) {
+        out.push('', col.querySelector('.sub').textContent);
+        walk(col.querySelector('ul'), 0);
+      });
+    } else {
+      walk(sec.querySelector('.panel > ul'), 0);
+    }
+    return out.join('\n');
+  }
+  function selectFallback(sec) {
+    var r = document.createRange();
+    r.selectNodeContents(sec);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    show('Текст выделен, нажмите Ctrl+C');
+  }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sec = btn.closest('.sec');
+      var text = sectionText(sec);
+      try {
+        navigator.clipboard.writeText(text).then(function () { show('Раздел скопирован'); }, function () { selectFallback(sec); });
+      } catch (e) { selectFallback(sec); }
+    });
+  });
+
+  // Highlight the pill of the section in view
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.pills a'));
+  var byId = {};
+  pills.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var a = byId[e.target.id];
+        if (!a) return;
+        pills.forEach(function (p) { p.classList.toggle('on', p === a); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
